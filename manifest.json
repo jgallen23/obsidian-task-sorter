@@ -1,0 +1,10 @@
+{
+	"id": "obsidian-task-sorter",
+	"name": "Task Sorter",
+	"version": "0.1.0",
+	"minAppVersion": "1.5.12",
+	"description": "Sort task list blocks in the current note by priority and start date while preserving stable order for ties.",
+	"author": "Greg Allen",
+	"authorUrl": "https://www.firstandthird.com",
+	"isDesktopOnly": false
+}
