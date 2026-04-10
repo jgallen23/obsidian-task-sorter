@@ -21,8 +21,76 @@ The install script always runs the production build first, then copies `dist/mai
 - Adds one command: `Sort Tasks in Current Note`
 - Sorts each contiguous list block independently
 - Reorders only checklist task siblings and keeps plain bullets fixed in place
-- Sorts by unchecked first, higher priority first, earlier start date first
+- Sorts by unchecked first, higher priority first, then start date using this order: today/past dates, no start date, future dates
 - Preserves existing order when tasks tie on completion, priority, and start date
+
+## Examples
+
+### Priority and stable ties
+
+Before:
+
+```md
+- [ ] normal task
+- [ ] high priority task ⏫
+- [ ] another normal task
+- [x] completed task
+```
+
+After:
+
+```md
+- [ ] high priority task ⏫
+- [ ] normal task
+- [ ] another normal task
+- [x] completed task
+```
+
+The two normal tasks keep their original order because they tie on completion, priority, and start date.
+
+### Start dates
+
+Before:
+
+```md
+- [ ] future task 🛫 2027-04-09
+- [ ] undated task
+- [ ] ready now task 🛫 2026-04-09
+```
+
+After:
+
+```md
+- [ ] ready now task 🛫 2026-04-09
+- [ ] undated task
+- [ ] future task 🛫 2027-04-09
+```
+
+Tasks with a start date of today or earlier come first, undated tasks stay in the middle, and future tasks move below them.
+
+### Nested tasks move with their parent
+
+Before:
+
+```md
+- [ ] medium parent 🔼
+	- [ ] child low 🔽
+	- [ ] child high 🔺
+- [ ] high parent 🔺
+	- [ ] child medium 🔼
+```
+
+After:
+
+```md
+- [ ] high parent 🔺
+	- [ ] child medium 🔼
+- [ ] medium parent 🔼
+	- [ ] child high 🔺
+	- [ ] child low 🔽
+```
+
+Parent tasks move with their nested subtree, and nested task siblings are also sorted.
 
 ## Quality checks
 
